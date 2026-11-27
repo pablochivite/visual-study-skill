@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/e07c5c58-1dbc-4d64-9206-819ae3f12424
+
 # visual-study-skill
 
 Claude skill that turns course concepts into 3Blue1Brown-style Manim explainer videos and printable mind maps.
