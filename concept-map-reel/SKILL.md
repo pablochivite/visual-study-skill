@@ -1,36 +1,44 @@
 ---
 name: "concept-map-reel"
-description: "Make Manim (3Blue1Brown-style) 16:9 study videos that explain course concepts as a zoomable map, plus printable PDF/PNG mind maps and a series overview map; agrees a video plan with the user first, then builds several videos in parallel with subagents."
+description: "Make Manim (3Blue1Brown-style) study videos that explain concepts from any technical course as a zoomable concept map, plus printable mind maps and a series overview map; plans the videos with the user first, then builds several in parallel with subagents."
 ---
 
-# Concept-map study video (Manim)
+# Concept-map study videos (Manim)
 
-The user studies best with short visual explainers that use analogies and metaphors, and that keep reconnecting a detailed topic to the **bigger picture**. This skill makes one video per concept of a course (the template uses an intro AI and machine learning course) in a 3Blue1Brown / Manim look, laid out like a Domain of Science map: the camera zooms into each "stop", zooms out halfway to show where it stands, and finally zooms all the way out to the course map with a **You are here** marker.
+The goal is to help the user understand concepts they did not understand before, and to see the **bigger picture**: how each concept connects to the rest of the course. It works for any technical subject (machine learning, data science, statistics, engineering, computer science and so on).
 
-## What every run delivers (same output, every time)
-1. **Video**: English, landscape 1920x1080, 30 fps, black background, about 60-70 s, `<topic>_map_en.mp4`.
+This is not a fixed format to fill in. For each video, design the structure, the components and the visuals that best explain *that* concept to *this* user, drawing on their materials (slides, notes, transcripts, syllabus) and on what you know about them. What stays the same in every video is the house style:
+- the 3Blue1Brown / Manim look;
+- the zoom storytelling: zoom into each idea ("stop"), zoom out halfway to show where you are, and finally zoom all the way out to the course map with a **You are here** marker;
+- one course map and one set of colour roles per course, shared by every video of that course;
+- the deliverables below.
+
+## What every run delivers
+1. **Video**: landscape 1920x1080, 30 fps, black background. The content sets the length, usually 60-90 s. File: `<topic>_map_<lang>.mp4`.
 2. **Printable mind map** of the final zoomed-out view: light theme (white background, ink-friendly), **vector PDF** (A4 landscape) plus **PNG at 300 dpi**: `<topic>_map_print.pdf` / `.png`.
-3. **English voiceover script** in the reply, one paragraph per segment, timed to the video.
-4. **Series overview map**, only when the agreed plan has two or more videos: one printable mind map that puts every video's concepts together on the course map, so the user sees the real bigger picture. Light theme, vector PDF plus PNG at 300 dpi: `<series>_overview_print.pdf` / `.png`. See section 6b.
+3. **Voiceover script** in the reply, one paragraph per segment, timed to the video.
+4. **Series overview map**, only when the agreed plan has two or more videos: one printable mind map that puts every video's concepts together on the course map. Light theme, vector PDF plus PNG at 300 dpi: `<series>_overview_print.pdf` / `.png`. See section 6b.
 
-Send all the files with SendUserFile. If the device bridge is connected, also commit them to the user's `Reels/<topic>/` folder for the course (ask for that folder the first time if you don't know it). The reference template is reproduced at the end of this file.
+Language of the video text and script: the one the user asks for; otherwise the language of their materials; otherwise English.
 
-Never use AI video models (MITO and others) for diagrams, text or formulas: they deform them, and they cost far more credits than the free plan has. Everything visual is drawn in Manim.
+Send all the files with SendUserFile. If the device bridge is connected, also commit them to the user's folder for the course's videos, in a `<topic>/` subfolder (ask for that folder the first time if you don't know it).
+
+Never use AI video models for diagrams, text or formulas: they deform them and cost far more credits than free plans have. Everything visual is drawn in Manim.
 
 ## 0. Agree the plan with the user, then decide who builds each video
 The user is often learning the topic from scratch and doesn't know what they don't know. They may ask for separate videos on concepts that only make sense together, ask for a concept that is too big for one video, miss a prerequisite, or phrase the list in a confusing order. Treat their list as a starting point, not as a spec. Nothing gets rendered until the plan is agreed.
 
 **Step A. Gather the starting point.**
-- If the user named concepts, start from those.
-- If they did not, ask which concepts they want videos and maps for.
-- Only if they ask you to choose, infer the concepts from the slides or transcripts yourself.
+- The materials: slides, notes, transcripts, syllabus, or a project with them. If there are none, work from your own knowledge and say so.
+- The course map: if the user's course folder already has a `_course_map.md` from earlier videos, load it and reuse it (section 1).
+- The concepts: if the user named some, start from those. If they did not, ask which concepts they want. Only if they ask you to choose, pick them yourself from the materials.
 
-**Step B. Do enough research to see how the concepts relate** (the searches in section 1): which ones depend on which, which are parts of a bigger idea, and what each one would need as stops.
+**Step B. Do enough research to see how the concepts relate** (section 1): which ones depend on which, which are parts of a bigger idea, how the materials present each one, and what each video would need as stops.
 
-**Step C. Propose a plan.** Show it as a compact table, one row per video: title, the concepts it covers, the 3-5 stops, and where it sits on the course map. Under the table, list each change you suggest with a one-line reason. Typical suggestions:
+**Step C. Propose a plan.** Show it as a compact table, one row per video: title, the concepts it covers, its **visual structure and why** (section 2; say how the materials present it when that is the reason), its stops, and where it sits on the course map. If there is no course map yet, also show its outline so the user can correct it. Under the table, list each change you suggest with a one-line reason. Typical suggestions:
 - **Merge** concepts that only make sense together into one video (for example, two steps of the same process).
-- **Split** a concept that won't fit in about 60-70 s and 3-5 stops into two videos.
-- **Fold** a concept that is really a detail of another into that video, as one of its stops or as a foundation tile.
+- **Split** a concept that is too big for one video into two.
+- **Fold** a concept that is really a detail of another into that video, as one of its stops or as a foundation.
 - **Add** a missing prerequisite or bridging concept, so the series makes sense on its own.
 - **Reorder** the videos into a learning sequence, and say which one to watch first.
 - **Flag confusion**: two names for the same thing, a concept from another part of the course, or a term the class uses differently from the slides.
@@ -38,7 +46,7 @@ The user is often learning the topic from scratch and doesn't know what they don
 
 Give your recommendation, but the user decides. End with at most 2-3 focused questions.
 
-**Step D. Iterate until the user agrees.** Adjust the table to their answers and show it again only if it changed. If the user says to just do what they asked, follow their list as given. If nobody is there to answer (an unattended run), build the user's list as given and put your suggestions in the reply.
+**Step D. Iterate until the user agrees.** Adjust the table to their answers and show it again only if it changed. If the user says to just do what they asked, follow their list as given. If nobody is there to answer (an unattended run), build the user's list as given and put your suggestions in the reply. Once the plan is agreed, save the course map (section 1).
 
 **Who builds what** (count the videos in the agreed plan, not the concepts the user first asked for):
 
@@ -46,40 +54,49 @@ Give your recommendation, but the user decides. End with at most 2-3 focused que
 
 **Two or more videos:** you are the coordinator, and every video is built by its own subagent (video + printable map + voiceover script). Always, whatever the number of videos and however short they are.
 1. **Shared groundwork, before launching anything.**
-   - Do the research in section 1 for every concept yourself (subagents may not have the project tools such as `project_search`), and keep each concept's slide content and transcript excerpts, in the professor's terminology.
-   - Fix the global course map once for the whole set: where each concept sits, its gold path from the AI root, and its right-column "builds on it" items, so that every video's zoom-outs agree. Write it to `reels/_shared/course_map.md` in the working directory.
+   - Do the research in section 1 for every video yourself (subagents may not have project tools such as `project_search`), and keep the material each video needs: slide content, notes and transcript excerpts, in the materials' own terminology and notation.
+   - Make sure the course map covers every video in the plan, and write it to `reels/_shared/course_map.md` in the working directory.
    - Check the environment (section 3) once.
-   - Create one output folder per concept: `reels/<topic>/`.
+   - Create one output folder per video: `reels/<topic>/`.
 2. **A self-contained brief per subagent** (a fresh general-purpose agent, not a fork). Each brief contains:
-   - the path to this SKILL.md (the skill's base directory) and the instruction to follow sections 2, 4, 5 and 6 from it, keeping the template's config, palette, colour semantics and helpers unchanged;
-   - its row of the agreed plan (title, the concepts it covers, its stops), plus the slide content and transcript excerpts for those concepts;
-   - the path to `reels/_shared/course_map.md` and this concept's place on it;
-   - its output folder and the file names to use;
+   - the path to this SKILL.md (the skill's base directory) and the instruction to follow sections 2, 4, 5 and 6 from it;
+   - its row of the agreed plan (title, concepts, visual structure, stops), plus the material for those concepts;
+   - the path to `reels/_shared/course_map.md` and this video's place on it;
+   - the video's language, its output folder and the file names to use;
    - what to report back: the paths of the video, PDF and PNG, the voiceover script, the contact-sheet path, and anything it could not fix;
    - that it must not send files to the user or commit to the device, since the coordinator does that.
 3. **Launch in batches of 2-3 at a time**, in the background. Wait until every agent in a batch has reported before launching the next batch (Manim renders compete for the CPU).
-4. **Review and deliver.** For each concept, look at its contact sheet and its printable PNG yourself. If something is off, send it back to the same agent with the fix needed, or fix it yourself. Then build the series overview map yourself (section 6b), send all the files with SendUserFile, commit them to each topic's `Reels` folder if the device bridge is connected, and give every voiceover script in the reply under one heading per concept.
+4. **Review and deliver.** For each video, look at its contact sheet and its printable PNG yourself. If something is off, send it back to the same agent with the fix needed, or fix it yourself. Then build the series overview map yourself (section 6b), send all the files with SendUserFile, commit them to each topic's folder if the device bridge is connected, and give every voiceover script in the reply under one heading per video.
 
 If this session has no tool for subagents, build the videos one after another yourself, still with the shared groundwork from step 1.
 
-## 1. Research the concept and place it on the course map
-- In the course's project, use `project_search` on the class transcripts for the concept: the terms, the examples the professor used, and the related topics. Keep the professor's terminology.
-- Decide where the concept sits in the **course map**. The global map stays the same across videos, and only the highlighted region and the "You are here" marker move:
-  - Left column (hierarchy): Artificial Intelligence, then Machine Learning, then Regression (linear, logistic) / Decision trees (and forests) / Neural networks (deep learning), then The neuron (w*x+b) and Activation (sigmoid, ReLU).
-  - Centre: the topic's own local structure (for backprop: the training loop Forward, Loss, Backward, Update, with foundations underneath: Calculus (chain rule) and Optimization (gradient descent)).
-  - Right column (what builds on it): CNN (images), RNN (sequences), Transformers (LLMs: GPT, Claude), and on to BERT/GPT, RAG and so on when relevant.
-  - Extend the map with the course topics the transcripts mention (overfitting, exploding gradients, MNIST and so on) when they connect to the concept. The gold path always runs from the AI root down to the current topic.
+## 1. Understand the concept and place it on the course map
+- **The user's materials come first.** Search and read them for the concept: definitions, the examples the teacher used, the notation, the diagrams, and the related topics. If they are in a project, use `project_search`. Keep their terminology and notation, so that the video matches what the user will be examined on.
+- **The course map** is a map of the course's topics and how they relate (what contains what, what comes before what, what builds on what). Build it from the syllabus, the slides' structure and the transcripts; it is not tied to any one subject.
+  - One map per course, shared by every video of that course. Only the highlighted region and the "You are here" marker move from video to video.
+  - Save it as `_course_map.md` in the user's course folder (through the device bridge when connected), and load it at the start of later runs instead of building a new one. When a new video needs topics the map doesn't have yet, extend it and save the update. If the bridge isn't connected, send the file to the user with the rest and ask them to keep it in that folder.
+  - Keep the file short: the topics as an outline (with their parent and their links to other topics), the course's colour roles (section 2), and the videos made so far with their place on the map.
+- **Place the concept on the map**: the path from the course's root topic down to it (drawn in gold), its siblings, and, if it adds something, what builds on it or where it is used. That last part is specific to each concept; leave it out when it doesn't help.
 
-## 2. Storyboard (write the voiceover script first)
-Rough timing: about 150-170 spoken words in total.
-1. **Hook** (about 4 s): a question plus the title in gold, plus "a map in N stops".
-2. **Stops 1..k** (about 7-9 s each, 3-5 stops in total): one tile per idea, laid out on a grid and joined by arrows in reading or flow order. Each stop has **one visual metaphor or analogy** (gears for the chain rule, a ball rolling down a valley for gradient descent, "blame" flowing backwards and so on), the key formula in MathTex, and a 1-2 line caption.
-3. **Mid zoom-out** (about 5 s, after roughly half the stops): show the local structure with the visited tiles solid and the unvisited ones as dashed ghosts with a "?". The caption on the side states what is known so far and asks the question that motivates the next stop.
-4. **Remaining stops.** Optionally dip into a *foundation* tile placed under a stop (the maths it relies on), joined to it by an arrow.
-5. **Final zoom-out 1** (about 4 s): the full local structure, with a flash running along the arrows (for example, a cycle shown as "...and repeat").
-6. **Final zoom-out 2** (about 7 s): the course map fades in around it, the gold path is drawn from AI down to the topic, "You are here" points at the key tile, and the right column shows what builds on the concept. Hold for 3 s at the end.
+## 2. Design the video (write the voiceover script first)
+**Structure follows the content.** Before drawing anything, work out the shape of the concept: what its parts are and how they relate (a sequence, a loop, a hierarchy, a comparison, a cause and its effects, data being transformed step by step, a trade-off, a layered system, or whatever the concept really is). Lay out the stops to show that shape. When the materials draw or order the concept in a particular way, start from that, since it is the version the user is studying. There is no catalogue of layouts: design the one this concept needs, and say in the plan which one it is and why.
 
-Colour semantics (keep them consistent across videos): blue = data, input, forward; yellow = measuring or intermediate; red = error, blame, gradient; green = improvement, optimisation; purple = alternatives; gold = the big-picture path and titles; grey = sibling topics not covered in this video.
+**Stops.** Each stop explains one idea; use as many as the concept needs (typically 3-6). Each stop has:
+- **one visual metaphor or analogy** that maps the *mechanism*, not just the name, ideally from physical, everyday experience (gears passing on a rotation for the chain rule, a sieve letting only some things through for filtering, a queue at a counter for scheduling, a thermostat correcting itself for a feedback loop);
+- the key formula, code, table or diagram, when there is one;
+- a 1-2 line caption.
+
+**House beats** (their content and layout are free; only the sequence is fixed):
+1. **Hook** (about 4 s): a question the concept answers, plus the title in gold and "a map in N stops".
+2. **Stops**, about 7-9 s each.
+3. **Mid zoom-out** (about 5 s, after roughly half the stops): the local structure, with the visited stops solid and the unvisited ones as dashed ghosts with a "?". The caption states what is known so far and asks the question that motivates the next stop.
+4. **Remaining stops.** Optionally dip into a **foundation**: a prerequisite (maths or an earlier idea) placed next to the stop that relies on it and joined to it by an arrow.
+5. **Final zoom-out 1** (about 4 s): the whole local structure, with a short animation that shows how it works as a whole (a flash running along the arrows, data moving through, the loop turning and so on).
+6. **Final zoom-out 2** (about 7 s): the course map fades in around it, the gold path is drawn from the root to the concept, "You are here" points at the key stop, and, if it helps, what builds on the concept appears. Hold for 3 s at the end.
+
+Timing: about 2.5 spoken words per second, so the script sets the length.
+
+**Colour roles.** Colours mean roles, not decoration. Decide them once per course, write them in `_course_map.md`, and keep them in every video of that course: for example one colour for inputs or data, one for measuring or intermediate values, one for errors or costs, one for improvement or results, and one for alternatives. Gold is always the big-picture path and titles, and grey is sibling topics not covered in this video. The backpropagation example uses blue = data and forward, yellow = measuring, red = error and gradient, green = improvement, purple = alternatives.
 
 ## 3. Environment
 ```bash
@@ -88,53 +105,58 @@ python3 -c "import manim" 2>/dev/null || { apt-get install -y -q libpango1.0-dev
 which pdftoppm   # poppler, for the 300 dpi PNG
 ```
 
-## 4. Build from the template
-Copy the template below to `concept_map.py` and keep the config, palette, helpers, `cam/stop/cap`, the final course map and `export_pdf`. Rewrite the hook, the stops, the foundations and the captions for the new concept.
+## 4. Build
+The template at the end of this file has two parts:
+- **ENGINE**: config, palettes, helpers (`T`, `tile`, `ghost`, `box`, `arrow`, `view_of`), the camera methods (`cam`, `fit`, `stop`, `cap`) and `export_pdf`. Copy it unchanged into `concept_map.py`.
+- **EXAMPLE (backpropagation)**: positions, views, `build_net`, `gear` and the whole `construct()`. It shows the level of polish, the pacing and how the engine is used. It is a **style and quality reference only**. Do not copy its structure (a loop of four stops on a 2x2 grid), its number of stops, its metaphors, its course map or its right column. Write your own `construct()` for the plan's structure.
 
-Layout rules (world units; frame is 16x9 at width 16):
-- Tiles are 11.6 x 11 and sit on a grid at x = +/-9, y = +/-8 (add a row or column at a spacing of 18 x 16 for more stops). Foundations go at y = -21.5 with a height of 10.
-- Zoomed-in stop: `ZW = 26`. The camera is shifted `OFF = 5` towards the **outer** side and the caption sits on that outer side at x = c +/- 12.4 (`self.cap`). Break captions over two lines with `\\`.
-- Inside a tile: the header goes at c + 4.5 up. The content must fit within +/-5.3 wide and +/-4.8 high.
-- Mid view: width about 60, centred so that the side caption at x of about 26 fits. Final views: width about 82 for the loop, then about 85 for the map.
-- Text scale when zoomed out: a camera width W needs a Tex scale of about W/16 to look like scale 1.
-- Accents and apostrophes in Tex: `\\'e`. Manim stroke widths do **not** scale with zoom.
-- Call `clear_updaters()` on `always_redraw` objects before the camera moves on.
+Layout rules (world units; the frame is 16x9 at width 16):
+- A stop is a `tile` (default 11.6 x 11, header near the top). Arrange the tiles in whatever shape the structure needs (row, column, grid, tree, ring, two sides of a comparison), leaving about 6 units between neighbouring tiles for the arrows. Foundations sit next to the stop they support, joined to it by an arrow.
+- Content must fit inside its tile with a margin: within about +/-5.3 wide and +/-4.8 high of the tile's centre for the default size.
+- Zoomed-in stop: camera width `ZW = 26`, with the tile on one side and the caption panel on the other: `self.stop(c, side)` and `self.cap(text, c, color, side)`, where side = +1 puts the caption on the right and -1 on the left. Put the caption on the side with free space. Break captions over two lines with `\\`.
+- Zoom-outs: frame the views with `self.fit(*mobjects)` (or `view_of`) from what should be on screen, not with hard-coded numbers. Leave room for side captions in mid views.
+- Text scale when zoomed out: a camera width W needs a Tex scale of about W/16 to look like scale 1. Manim stroke widths do **not** scale with zoom.
+- Accents and apostrophes in Tex: `\\'e`. Call `clear_updaters()` on `always_redraw` objects before the camera moves on.
 
 ## 5. Check before the final render
-- Render the video (`python3 -W ignore -m manim --disable_caching -o <topic>_map_en concept_map.py ConceptMap`; it takes about 1 minute).
-- Build a contact sheet with one frame every 4 s (`ffmpeg -vf fps=1/4,scale=480:270`, then tile them with PIL) and **look at it**. Check for overlaps, text cut off at the frame edges, captions colliding with tiles, and anything unreadable in the zoomed-out views. Fix it and render again.
+- Render the video (`python3 -W ignore -m manim --disable_caching -o <topic>_map_<lang> concept_map.py ConceptMap`; it takes a minute or two).
+- Build a contact sheet with one frame every 4 s (`ffmpeg -vf fps=1/4,scale=480:270`, then tile them with PIL) and **look at it**. Check for overlaps, text cut off at the frame edges, captions colliding with tiles, and anything unreadable in the zoomed-out views. Also check that the layout shows the concept's real shape and doesn't look like the backpropagation example with new labels. Fix it and render again.
 
 ## 6. Printable map
 ```bash
 THEME=light POSTER=$PWD/out/<topic>_map_print.pdf python3 -W ignore -m manim -s --disable_caching -o poster concept_map.py ConceptMap
 pdftoppm -png -r 300 -singlefile out/<topic>_map_print.pdf out/<topic>_map_print
 ```
-`export_pdf` draws the final scene onto a Cairo PDF surface, so the output is true vector. It frames the map with `POSTERV`, so adjust that to the map's bounds at an A4 aspect of 1.414. It has to undo Manim's RGB reversal, which already happens in the template. Look at the PNG before delivering.
+At the end of `construct()`, call `self.export_pdf(POSTER, view=view_of(*map_mobjects, aspect=842 / 595))` when `POSTER` is set, so the page frames the final map. `export_pdf` draws the scene onto a Cairo PDF surface, so the output is true vector, and it already undoes Manim's RGB reversal. Look at the PNG before delivering.
 
 ## 6b. Series overview map (two or more videos)
 The coordinator builds it after every video is done, so it shows what the videos actually contain.
 - Start from `reels/_shared/course_map.md` and each video's final `concept_map.py`. Reuse their tile titles, colours and key formulas instead of rewriting them.
-- Write one static scene, `SeriesMap`, to `reels/_shared/series_map.py`, copying the template's config, palette, `box`, `tile`, `arrow` helpers and `export_pdf`. It only needs to add the mobjects and call `export_pdf`; there is no animation.
-- Layout: the course map goes around the outside as in the final zoom-out (hierarchy on the left, "what builds on it" on the right). In the centre, one cluster per video: its title in gold with its number in viewing order, and its stops as small boxes with their key formula, joined in the video's flow order.
-- Draw the links between videos: an arrow from a video to the one that relies on it, and an idea that appears in two videos drawn once and joined to both clusters. The gold path runs from the AI root through each video's place on the map.
-- Add a short legend: the colour semantics and "1, 2, 3 = suggested viewing order".
-- Page size: A4 landscape when it fits; A3 landscape (`export_pdf(path, w_pt=1191, h_pt=842)`) when there are more than about 4 videos. Set `POSTERV` to the map's bounds at an aspect of 1.414.
+- Write one static scene, `SeriesMap`, to `reels/_shared/series_map.py`, with the template's ENGINE part. It only needs to add the mobjects and call `export_pdf`; there is no animation.
+- Layout: the course map around the outside, as in the videos' final zoom-out. In the centre, one cluster per video: its title in gold with its number in viewing order, and its stops as small boxes with their key formula, arranged in each video's own structure.
+- Draw the links between videos: an arrow from a video to the one that relies on it, and an idea that appears in two videos drawn once and joined to both clusters. The gold path runs from the course's root through each video's place on the map.
+- Add a short legend: the course's colour roles and "1, 2, 3 = suggested viewing order".
+- Page size: A4 landscape when it fits; A3 landscape (`export_pdf(path, w_pt=1191, h_pt=842, view=view_of(..., aspect=1191 / 842))`) when there are more than about 4 videos.
 - Render it and make the PNG:
 ```bash
 THEME=light POSTER=$PWD/reels/_shared/<series>_overview_print.pdf python3 -W ignore -m manim -s --disable_caching -o overview reels/_shared/series_map.py SeriesMap
 pdftoppm -png -r 300 -singlefile reels/_shared/<series>_overview_print.pdf reels/_shared/<series>_overview_print
 ```
 - Look at the PNG before delivering: no overlaps, no crossing arrows that could be avoided, and every label readable when printed. Fix it and render again.
-- If the device bridge is connected, commit it to the course's `Reels/_series/<series>/` folder.
+- If the device bridge is connected, commit it to the course folder's `_series/<series>/` subfolder.
 
 ## 7. Voice and music (the user does this part)
-- Give the English script in the reply. Recommend **ElevenLabs directly on the free plan** (10,000 characters a month, about 12 scripts) rather than MITO's built-in ElevenLabs v4 (9 credits per second, which eats the 4,000 monthly MITO credits). Suggested settings: stability medium-low, speed about 1.05.
-- MITO can generate background music (`generate_audio`, ElevenLabs music, about 9 credits/s), but downloads from `cdn.mito.ai` and uploads to `storage.googleapis.com` are blocked here unless the user allows those domains. Ask the user to drop the voice and music mp3s into the topic's `Reels` folder.
+- Give the script in the reply. For the voice, recommend **ElevenLabs directly on its free plan** (about 10,000 characters a month, roughly a dozen scripts) rather than an ElevenLabs model inside another tool that charges credits per second. Suggested settings: stability medium-low, speed about 1.05.
+- Background music can come from any music generator. If its downloads are blocked from this workspace, ask the user to drop the voice and music mp3s into the topic's folder.
 - Once the mp3s are there: stage them with `device_stage_files`, retime the stops to the voice (adjust `run_time` and `wait` per segment), mix with ffmpeg (voice at about 0 dB, music at about -20 dB, ducked under the voice), optionally burn in subtitles, and commit the result back.
 
-## Template (reference implementation: backpropagation)
+## Template (ENGINE + EXAMPLE: backpropagation)
 ```python
 """Concept-map study reel (Manim, 3Blue1Brown look) — landscape 16:9.
+
+PART 1 = ENGINE: reuse unchanged in every video (config, palettes, helpers, camera, print export).
+PART 2 = EXAMPLE (backpropagation): a style and quality reference only. Write your own scene;
+         do NOT copy its structure, number of stops, loop, metaphors, course map or right column.
 
 Render video :  manim --disable_caching -o <name> concept_map.py ConceptMap
 Render poster:  THEME=light POSTER=/path/map.pdf manim -s --disable_caching concept_map.py ConceptMap
@@ -143,7 +165,8 @@ from manim import *
 import numpy as np
 import os
 
-# ------------------------------------------------------------------ config
+# ================================================================== ENGINE
+# ------------------------------------------------------------------ ENGINE: config
 POSTER = os.environ.get("POSTER")          # if set: write a vector PDF of the final map here
 THEME = os.environ.get("THEME", "dark")    # dark (video) | light (print)
 config.pixel_width = 1920
@@ -164,32 +187,69 @@ config.background_color = BG
 Tex.set_default(color=FG)
 MathTex.set_default(color=FG)
 
-# ------------------------------------------------------------------ layout
+
+# ------------------------------------------------------------------ ENGINE: layout constants
+ZW = 26.0                        # zoomed-in camera width (one tile + caption panel)
+CAP = 1.5                        # caption scale when zoomed in
+OFF = 5.0                        # camera shifts this far to the outer side; captions sit there
+POSTERV = None                   # print framing; set it with view_of(..., aspect=1.414) before export_pdf
+
+
+# ------------------------------------------------------------------ ENGINE: helpers
+def T(s, size=1.0, color=None):
+    return Tex(s, color=color or FG).scale(size)
+
+
+def tile(c, color, title, w=11.6, h=11.0, hs=1.7, hy=4.5):
+    r = RoundedRectangle(corner_radius=0.6, width=w, height=h, color=color, stroke_width=3)
+    r.move_to(c).set_fill(color, 0.05)
+    return r, T(title, hs, color).move_to(c + UP * hy)
+
+
+def ghost(c, w=11.6, h=11.0):
+    r = DashedVMobject(RoundedRectangle(corner_radius=0.6, width=w, height=h, color=EDGE, stroke_width=3),
+                       num_dashes=70).move_to(c)
+    return VGroup(r, T("?", 6, EDGE).move_to(c))
+
+
+def box(c, title, sub, color, s=2.0, ss=1.4, pad=1.0):
+    t = T(title, s, color)
+    g = VGroup(t, T(sub, ss, GREY_T)).arrange(DOWN, buff=0.3) if sub else VGroup(t)
+    r = RoundedRectangle(corner_radius=0.6, width=g.width + 2 * pad, height=g.height + 1.6 * pad,
+                         color=color, stroke_width=3).set_fill(color, 0.06)
+    g.move_to(c); r.move_to(c)
+    return VGroup(r, g)
+
+
+def arrow(p, q, color, w=6, tip=0.4):
+    return Arrow(p, q, buff=0, color=color, stroke_width=w, max_tip_length_to_length_ratio=tip)
+
+
+def view_of(*mobs, aspect=16 / 9, margin=1.12):
+    """camera view (center, width) that frames mobs at the given aspect; use for zoom-outs and POSTERV"""
+    g = VGroup(*mobs)
+    return dict(center=g.get_center(), width=max(g.width, g.height * aspect) * margin)
+
+
+
+# ================================================================== EXAMPLE (backpropagation)
+# Style reference only. Positions, views and helpers below are specific to this video.
 F = np.array([-9.0, 8.0, 0])     # stop 1
 LO = np.array([9.0, 8.0, 0])     # stop 2
 B = np.array([9.0, -8.0, 0])     # stop 3
 A = np.array([-9.0, -8.0, 0])    # stop 4
 K = np.array([9.0, -21.5, 0])    # foundation under stop 3
 GD = np.array([-9.0, -21.5, 0])  # foundation under stop 4
-ZW = 26.0                        # zoomed-in camera width (one tile + caption panel)
-CAP = 1.5                        # caption scale when zoomed in
-OFF = 5.0                        # camera shifts this far to the outer side; captions sit there
 MID = dict(center=np.array([5.5, 1.5, 0]), width=60.0)       # mid zoom-out: the loop
 LOOPV = dict(center=np.array([5.0, -4.5, 0]), width=82.0)    # final zoom-out step 1
 MAPV = dict(center=np.array([-4.0, -4.3, 0]), width=85.0)    # final zoom-out step 2: whole map
 POSTERV = dict(center=np.array([-4.0, -3.9, 0]), width=84.0)  # A4-landscape framing for print
-
 LX = [-3.0, 0.0, 3.0]
 LY = [[1.2, -1.2], [2.1, 0.0, -2.1], [0.0]]
 NR = 0.42
 GRAD = {((1, 0), (2, 0)): 0.95, ((1, 1), (2, 0)): 0.35, ((1, 2), (2, 0)): 0.7,
         ((0, 0), (1, 0)): 0.8, ((0, 0), (1, 1)): 0.2, ((0, 0), (1, 2)): 0.55,
         ((0, 1), (1, 0)): 0.3, ((0, 1), (1, 1)): 0.12, ((0, 1), (1, 2)): 0.45}
-
-
-# ------------------------------------------------------------------ helpers
-def T(s, size=1.0, color=None):
-    return Tex(s, color=color or FG).scale(size)
 
 
 def build_net(shift):
@@ -226,30 +286,6 @@ def gear(center, r, teeth, ang, color):
     return VGroup(g, hole, spoke)
 
 
-def tile(c, color, title, w=11.6, h=11.0, hs=1.7, hy=4.5):
-    r = RoundedRectangle(corner_radius=0.6, width=w, height=h, color=color, stroke_width=3)
-    r.move_to(c).set_fill(color, 0.05)
-    return r, T(title, hs, color).move_to(c + UP * hy)
-
-
-def ghost(c, w=11.6, h=11.0):
-    r = DashedVMobject(RoundedRectangle(corner_radius=0.6, width=w, height=h, color=EDGE, stroke_width=3),
-                       num_dashes=70).move_to(c)
-    return VGroup(r, T("?", 6, EDGE).move_to(c))
-
-
-def box(c, title, sub, color, s=2.0, ss=1.4, pad=1.0):
-    t = T(title, s, color)
-    g = VGroup(t, T(sub, ss, GREY_T)).arrange(DOWN, buff=0.3) if sub else VGroup(t)
-    r = RoundedRectangle(corner_radius=0.6, width=g.width + 2 * pad, height=g.height + 1.6 * pad,
-                         color=color, stroke_width=3).set_fill(color, 0.06)
-    g.move_to(c); r.move_to(c)
-    return VGroup(r, g)
-
-
-def arrow(p, q, color, w=6, tip=0.4):
-    return Arrow(p, q, buff=0, color=color, stroke_width=w, max_tip_length_to_length_ratio=tip)
-
 
 # ------------------------------------------------------------------ scene
 class ConceptMap(MovingCameraScene):
@@ -260,13 +296,51 @@ class ConceptMap(MovingCameraScene):
     def side(c):
         return -1 if c[0] < 0 else 1
 
-    def stop(self, c):
-        """camera centre for a stop: tile on the inner side, caption panel on the outer side"""
-        return c + RIGHT * OFF * self.side(c)
+    def stop(self, c, side=None):
+        """camera centre for a stop: tile on one side, caption panel on the other.
+        side=+1 puts the caption on the right, -1 on the left; default: the outer side (sign of x)."""
+        return c + RIGHT * OFF * (side or self.side(c))
 
-    def cap(self, s, c, color=None):
-        return T(s, CAP, color).move_to(c + RIGHT * 12.4 * self.side(c))
+    def cap(self, s, c, color=None, side=None):
+        return T(s, CAP, color).move_to(c + RIGHT * 12.4 * (side or self.side(c)))
 
+    def fit(self, *mobs, margin=1.12, rt=1.5):
+        """move the camera so that everything in mobs is on screen (16:9), instead of hard-coded views"""
+        v = view_of(*mobs, margin=margin)
+        self.cam(v["center"], v["width"], rt)
+
+    # -------------------------------------------------------------- print export
+    def export_pdf(self, path, w_pt=842.0, h_pt=595.0, view=None):
+        """Vector PDF (A4 landscape by default; A3 = 1191 x 842) of everything on screen (Cairo PDF surface).
+        view: dict(center, width) framing the map, e.g. view_of(*map_mobjects, aspect=w_pt / h_pt); default POSTERV."""
+        import cairo
+        v = view or POSTERV
+        fr = self.camera.frame
+        fr.move_to(v["center"]).set(width=v["width"])
+        fw = v["width"]
+        fh = fw * h_pt / w_pt
+        fc = v["center"]
+        cam = self.renderer.camera
+        surf = cairo.PDFSurface(path, w_pt, h_pt)
+        ctx = cairo.Context(surf)
+        bg = ManimColor(BG).to_rgb()
+        ctx.set_source_rgb(*bg); ctx.paint()
+        ctx.set_matrix(cairo.Matrix(w_pt / fw, 0, 0, -(h_pt / fh), w_pt / 2 - fc[0] * w_pt / fw, h_pt / 2 + fc[1] * h_pt / fh))
+        def rgb_color(c, rgbas, vmobject):
+            # the PNG pipeline reverses RGB for Cairo's BGRA image buffer; a PDF surface must not
+            c.set_source_rgba(*rgbas[0][:3], rgbas[0][3])
+            return cam
+        cam.get_cairo_context = lambda pixel_array: ctx
+        cam.set_cairo_context_color = rgb_color
+        try:
+            cam.capture_mobjects(self.mobjects)
+        finally:
+            del cam.get_cairo_context, cam.set_cairo_context_color   # back to the class methods
+            surf.finish()
+
+    # ============================================================== EXAMPLE scene (backpropagation)
+    # Replace construct() entirely with your own video. Keep only the house beats:
+    # hook -> stops -> mid zoom-out -> remaining stops -> full local structure -> course map + "You are here".
     def construct(self):
         fr = self.camera.frame
         fr.set(width=ZW).move_to(self.stop(F))
@@ -518,31 +592,4 @@ class ConceptMap(MovingCameraScene):
 
         if POSTER:
             self.export_pdf(POSTER)
-
-    # -------------------------------------------------------------- print export
-    def export_pdf(self, path, w_pt=842.0, h_pt=595.0):
-        """Vector A4-landscape PDF of everything on screen (Cairo PDF surface)."""
-        import cairo
-        fr = self.camera.frame
-        fr.move_to(POSTERV["center"]).set(width=POSTERV["width"])
-        fw = POSTERV["width"]
-        fh = fw * h_pt / w_pt
-        fc = POSTERV["center"]
-        cam = self.renderer.camera
-        surf = cairo.PDFSurface(path, w_pt, h_pt)
-        ctx = cairo.Context(surf)
-        bg = ManimColor(BG).to_rgb()
-        ctx.set_source_rgb(*bg); ctx.paint()
-        ctx.set_matrix(cairo.Matrix(w_pt / fw, 0, 0, -(h_pt / fh), w_pt / 2 - fc[0] * w_pt / fw, h_pt / 2 + fc[1] * h_pt / fh))
-        def rgb_color(c, rgbas, vmobject):
-            # the PNG pipeline reverses RGB for Cairo's BGRA image buffer; a PDF surface must not
-            c.set_source_rgba(*rgbas[0][:3], rgbas[0][3])
-            return cam
-        cam.get_cairo_context = lambda pixel_array: ctx
-        cam.set_cairo_context_color = rgb_color
-        try:
-            cam.capture_mobjects(self.mobjects)
-        finally:
-            del cam.get_cairo_context, cam.set_cairo_context_color   # back to the class methods
-            surf.finish()
 ```

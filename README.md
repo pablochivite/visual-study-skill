@@ -1,6 +1,6 @@
 # visual-study-skill
 
-Claude skill that turns course concepts into 3Blue1Brown-style Manim explainer videos and printable mind maps.
+Claude skill that turns course concepts into 3Blue1Brown-style Manim explainer videos and printable mind maps. It works for any technical subject: machine learning, data science, statistics, engineering, computer science and so on.
 
 https://github.com/user-attachments/assets/e07c5c58-1dbc-4d64-9206-819ae3f12424
 
@@ -8,13 +8,17 @@ https://github.com/user-attachments/assets/e07c5c58-1dbc-4d64-9206-819ae3f12424
 
 For each concept you give it:
 
-- **A short explainer video** (about 60-70 s, 1080p). The camera zooms into each idea, uses a visual analogy for it (gears for the chain rule, a ball rolling downhill for gradient descent, and so on), and then zooms out to the course map with a **You are here** marker. That way you always see where the concept fits.
+- **A short explainer video** (usually 60-90 s, 1080p). The camera zooms into each idea, explains it with a visual analogy, and then zooms out to the course map with a **You are here** marker. That way you always see where the concept fits.
 - **A printable mind map** of that final view (vector PDF + 300 dpi PNG).
 - **A voiceover script** timed to the video, if you want to add narration.
 
 If you ask for several concepts, you also get a **series overview map** that puts all of them together on one page.
 
-Before building anything, Claude proposes a plan: which videos to make, which concepts to merge or split, what's missing, and what order to watch them in. You agree on it together, and with two or more videos it builds them in parallel.
+There is no fixed template to fill in. Claude reads your materials (slides, notes, syllabus) and designs each video around the real shape of the concept: a pipeline, a loop, a hierarchy, a comparison, or whatever it actually is. It uses your course's terminology and notation.
+
+Before building anything, Claude proposes a plan: which videos to make, which concepts to merge or split, what's missing, what visual structure each video will use, and what order to watch them in. You agree on it together, and with two or more videos it builds them in parallel.
+
+It also keeps a map of your course (`_course_map.md` in your course folder), so videos you make on different days share the same big picture and colours.
 
 ## Example: backpropagation
 
@@ -31,4 +35,4 @@ Before building anything, Claude proposes a plan: which videos to make, which co
 
 Claude installs Manim and LaTeX in its own workspace and renders everything there, so you don't need anything installed.
 
-The course map in the template is built for an intro AI and machine learning course. For another subject, Claude adapts the map to your course's topics.
+The backpropagation example in the skill is only a reference for style and quality. Claude builds the course map and each video's structure from your own course.
