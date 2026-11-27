@@ -1,6 +1,6 @@
 ---
 name: "concept-map-reel"
-description: "Make Manim (3Blue1Brown-style) 16:9 study videos that explain course concepts as a zoomable map with zoom-outs to the big picture, plus a printable PDF/PNG mind map; agrees a video plan with the user first, then builds several videos in parallel with subagents."
+description: "Make Manim (3Blue1Brown-style) 16:9 study videos that explain course concepts as a zoomable map, plus printable PDF/PNG mind maps and a series overview map; agrees a video plan with the user first, then builds several videos in parallel with subagents."
 ---
 
 # Concept-map study video (Manim)
@@ -11,8 +11,9 @@ The user studies best with short visual explainers that use analogies and metaph
 1. **Video**: English, landscape 1920x1080, 30 fps, black background, about 60-70 s, `<topic>_map_en.mp4`.
 2. **Printable mind map** of the final zoomed-out view: light theme (white background, ink-friendly), **vector PDF** (A4 landscape) plus **PNG at 300 dpi**: `<topic>_map_print.pdf` / `.png`.
 3. **English voiceover script** in the reply, one paragraph per segment, timed to the video.
+4. **Series overview map**, only when the agreed plan has two or more videos: one printable mind map that puts every video's concepts together on the course map, so the user sees the real bigger picture. Light theme, vector PDF plus PNG at 300 dpi: `<series>_overview_print.pdf` / `.png`. See section 6b.
 
-Send all three files with SendUserFile. If the device bridge is connected, also commit them to the user's `Reels/<topic>/` folder for the course (ask for that folder the first time if you don't know it). The reference template is reproduced at the end of this file.
+Send all the files with SendUserFile. If the device bridge is connected, also commit them to the user's `Reels/<topic>/` folder for the course (ask for that folder the first time if you don't know it). The reference template is reproduced at the end of this file.
 
 Never use AI video models (MITO and others) for diagrams, text or formulas: they deform them, and they cost far more credits than the free plan has. Everything visual is drawn in Manim.
 
@@ -33,7 +34,7 @@ The user is often learning the topic from scratch and doesn't know what they don
 - **Add** a missing prerequisite or bridging concept, so the series makes sense on its own.
 - **Reorder** the videos into a learning sequence, and say which one to watch first.
 - **Flag confusion**: two names for the same thing, a concept from another part of the course, or a term the class uses differently from the slides.
-- **Mind maps**: one per video by default; suggest an extra overview map of the whole series when there are several videos.
+- **Mind maps**: one per video, and whenever the plan has two or more videos, the series overview map as well (section 6b). The overview is always included, not a suggestion; just show it as the last row of the table.
 
 Give your recommendation, but the user decides. End with at most 2-3 focused questions.
 
@@ -57,7 +58,7 @@ Give your recommendation, but the user decides. End with at most 2-3 focused que
    - what to report back: the paths of the video, PDF and PNG, the voiceover script, the contact-sheet path, and anything it could not fix;
    - that it must not send files to the user or commit to the device, since the coordinator does that.
 3. **Launch in batches of 2-3 at a time**, in the background. Wait until every agent in a batch has reported before launching the next batch (Manim renders compete for the CPU).
-4. **Review and deliver.** For each concept, look at its contact sheet and its printable PNG yourself. If something is off, send it back to the same agent with the fix needed, or fix it yourself. Then send all the files with SendUserFile, commit them to each topic's `Reels` folder if the device bridge is connected, and give every voiceover script in the reply under one heading per concept.
+4. **Review and deliver.** For each concept, look at its contact sheet and its printable PNG yourself. If something is off, send it back to the same agent with the fix needed, or fix it yourself. Then build the series overview map yourself (section 6b), send all the files with SendUserFile, commit them to each topic's `Reels` folder if the device bridge is connected, and give every voiceover script in the reply under one heading per concept.
 
 If this session has no tool for subagents, build the videos one after another yourself, still with the shared groundwork from step 1.
 
@@ -109,6 +110,22 @@ THEME=light POSTER=$PWD/out/<topic>_map_print.pdf python3 -W ignore -m manim -s 
 pdftoppm -png -r 300 -singlefile out/<topic>_map_print.pdf out/<topic>_map_print
 ```
 `export_pdf` draws the final scene onto a Cairo PDF surface, so the output is true vector. It frames the map with `POSTERV`, so adjust that to the map's bounds at an A4 aspect of 1.414. It has to undo Manim's RGB reversal, which already happens in the template. Look at the PNG before delivering.
+
+## 6b. Series overview map (two or more videos)
+The coordinator builds it after every video is done, so it shows what the videos actually contain.
+- Start from `reels/_shared/course_map.md` and each video's final `concept_map.py`. Reuse their tile titles, colours and key formulas instead of rewriting them.
+- Write one static scene, `SeriesMap`, to `reels/_shared/series_map.py`, copying the template's config, palette, `box`, `tile`, `arrow` helpers and `export_pdf`. It only needs to add the mobjects and call `export_pdf`; there is no animation.
+- Layout: the course map goes around the outside as in the final zoom-out (hierarchy on the left, "what builds on it" on the right). In the centre, one cluster per video: its title in gold with its number in viewing order, and its stops as small boxes with their key formula, joined in the video's flow order.
+- Draw the links between videos: an arrow from a video to the one that relies on it, and an idea that appears in two videos drawn once and joined to both clusters. The gold path runs from the AI root through each video's place on the map.
+- Add a short legend: the colour semantics and "1, 2, 3 = suggested viewing order".
+- Page size: A4 landscape when it fits; A3 landscape (`export_pdf(path, w_pt=1191, h_pt=842)`) when there are more than about 4 videos. Set `POSTERV` to the map's bounds at an aspect of 1.414.
+- Render it and make the PNG:
+```bash
+THEME=light POSTER=$PWD/reels/_shared/<series>_overview_print.pdf python3 -W ignore -m manim -s --disable_caching -o overview reels/_shared/series_map.py SeriesMap
+pdftoppm -png -r 300 -singlefile reels/_shared/<series>_overview_print.pdf reels/_shared/<series>_overview_print
+```
+- Look at the PNG before delivering: no overlaps, no crossing arrows that could be avoided, and every label readable when printed. Fix it and render again.
+- If the device bridge is connected, commit it to the course's `Reels/_series/<series>/` folder.
 
 ## 7. Voice and music (the user does this part)
 - Give the English script in the reply. Recommend **ElevenLabs directly on the free plan** (10,000 characters a month, about 12 scripts) rather than MITO's built-in ElevenLabs v4 (9 credits per second, which eats the 4,000 monthly MITO credits). Suggested settings: stability medium-low, speed about 1.05.
