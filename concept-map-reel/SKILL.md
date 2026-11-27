@@ -1,6 +1,6 @@
 ---
 name: "concept-map-reel"
-description: "Make Manim (3Blue1Brown-style) 16:9 study videos that explain course concepts as a zoomable map with zoom-outs to the big picture, plus a printable PDF/PNG mind map; several concepts are built in parallel by subagents."
+description: "Make Manim (3Blue1Brown-style) 16:9 study videos that explain course concepts as a zoomable map with zoom-outs to the big picture, plus a printable PDF/PNG mind map; agrees a video plan with the user first, then builds several videos in parallel with subagents."
 ---
 
 # Concept-map study video (Manim)
@@ -16,15 +16,34 @@ Send all three files with SendUserFile. If the device bridge is connected, also 
 
 Never use AI video models (MITO and others) for diagrams, text or formulas: they deform them, and they cost far more credits than the free plan has. Everything visual is drawn in Manim.
 
-## 0. Which concepts, and who builds each one
-**Settle the concepts first.**
-- If the user named the concepts, use exactly those and do not add any.
+## 0. Agree the plan with the user, then decide who builds each video
+The user is often learning the topic from scratch and doesn't know what they don't know. They may ask for separate videos on concepts that only make sense together, ask for a concept that is too big for one video, miss a prerequisite, or phrase the list in a confusing order. Treat their list as a starting point, not as a spec. Nothing gets rendered until the plan is agreed.
+
+**Step A. Gather the starting point.**
+- If the user named concepts, start from those.
 - If they did not, ask which concepts they want videos and maps for.
-- Only if they ask you to choose, infer the concepts from the slides or transcripts yourself, and show the list before building so they can add or drop any.
+- Only if they ask you to choose, infer the concepts from the slides or transcripts yourself.
 
-**One concept:** do sections 1-6 yourself.
+**Step B. Do enough research to see how the concepts relate** (the searches in section 1): which ones depend on which, which are parts of a bigger idea, and what each one would need as stops.
 
-**Two or more concepts:** you are the coordinator, and every concept is built by its own subagent (video + printable map + voiceover script). Always, whatever the number of concepts and however short the videos.
+**Step C. Propose a plan.** Show it as a compact table, one row per video: title, the concepts it covers, the 3-5 stops, and where it sits on the course map. Under the table, list each change you suggest with a one-line reason. Typical suggestions:
+- **Merge** concepts that only make sense together into one video (for example, two steps of the same process).
+- **Split** a concept that won't fit in about 60-70 s and 3-5 stops into two videos.
+- **Fold** a concept that is really a detail of another into that video, as one of its stops or as a foundation tile.
+- **Add** a missing prerequisite or bridging concept, so the series makes sense on its own.
+- **Reorder** the videos into a learning sequence, and say which one to watch first.
+- **Flag confusion**: two names for the same thing, a concept from another part of the course, or a term the class uses differently from the slides.
+- **Mind maps**: one per video by default; suggest an extra overview map of the whole series when there are several videos.
+
+Give your recommendation, but the user decides. End with at most 2-3 focused questions.
+
+**Step D. Iterate until the user agrees.** Adjust the table to their answers and show it again only if it changed. If the user says to just do what they asked, follow their list as given. If nobody is there to answer (an unattended run), build the user's list as given and put your suggestions in the reply.
+
+**Who builds what** (count the videos in the agreed plan, not the concepts the user first asked for):
+
+**One video:** do sections 1-6 yourself.
+
+**Two or more videos:** you are the coordinator, and every video is built by its own subagent (video + printable map + voiceover script). Always, whatever the number of videos and however short they are.
 1. **Shared groundwork, before launching anything.**
    - Do the research in section 1 for every concept yourself (subagents may not have the project tools such as `project_search`), and keep each concept's slide content and transcript excerpts, in the professor's terminology.
    - Fix the global course map once for the whole set: where each concept sits, its gold path from the AI root, and its right-column "builds on it" items, so that every video's zoom-outs agree. Write it to `reels/_shared/course_map.md` in the working directory.
@@ -32,7 +51,7 @@ Never use AI video models (MITO and others) for diagrams, text or formulas: they
    - Create one output folder per concept: `reels/<topic>/`.
 2. **A self-contained brief per subagent** (a fresh general-purpose agent, not a fork). Each brief contains:
    - the path to this SKILL.md (the skill's base directory) and the instruction to follow sections 2, 4, 5 and 6 from it, keeping the template's config, palette, colour semantics and helpers unchanged;
-   - the concept, its slide content and transcript excerpts;
+   - its row of the agreed plan (title, the concepts it covers, its stops), plus the slide content and transcript excerpts for those concepts;
    - the path to `reels/_shared/course_map.md` and this concept's place on it;
    - its output folder and the file names to use;
    - what to report back: the paths of the video, PDF and PNG, the voiceover script, the contact-sheet path, and anything it could not fix;
@@ -40,7 +59,7 @@ Never use AI video models (MITO and others) for diagrams, text or formulas: they
 3. **Launch in batches of 2-3 at a time**, in the background. Wait until every agent in a batch has reported before launching the next batch (Manim renders compete for the CPU).
 4. **Review and deliver.** For each concept, look at its contact sheet and its printable PNG yourself. If something is off, send it back to the same agent with the fix needed, or fix it yourself. Then send all the files with SendUserFile, commit them to each topic's `Reels` folder if the device bridge is connected, and give every voiceover script in the reply under one heading per concept.
 
-If this session has no tool for subagents, build the concepts one after another yourself, still with the shared groundwork from step 1.
+If this session has no tool for subagents, build the videos one after another yourself, still with the shared groundwork from step 1.
 
 ## 1. Research the concept and place it on the course map
 - In the course's project, use `project_search` on the class transcripts for the concept: the terms, the examples the professor used, and the related topics. Keep the professor's terminology.
