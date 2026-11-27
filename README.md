@@ -1,14 +1,8 @@
-
-
-https://github.com/user-attachments/assets/e07c5c58-1dbc-4d64-9206-819ae3f12424
-
 # visual-study-skill
 
 Claude skill that turns course concepts into 3Blue1Brown-style Manim explainer videos and printable mind maps.
 
-[![Backpropagation preview](examples/backprop/backprop_preview.gif)](examples/backprop/backprop_map_en.mp4)
-
-*Preview of the backpropagation example. Click it for the full 64-second video.*
+https://github.com/user-attachments/assets/e07c5c58-1dbc-4d64-9206-819ae3f12424
 
 ## What it makes
 
