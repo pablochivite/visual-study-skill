@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/e07c5c58-1dbc-4d64-9206-819ae3f12424
 
 For each concept you give it:
 
-- **A short explainer video** (usually 60-90 s, 1080p). The camera zooms into each idea, explains it with a visual analogy, and then zooms out to the course map with a **You are here** marker. That way you always see where the concept fits.
+- **An explainer video** (usually 1.5-2.5 min, 1080p). The camera zooms into each idea, explains it with a visual analogy, and then zooms out to the course map with a **You are here** marker. That way you always see where the concept fits. It goes at a calm pace, shows calculations step by step and keeps reminding you of earlier steps when they come back, so you don't lose the thread.
 - **A printable mind map** of that final view (vector PDF + 300 dpi PNG).
 - **A voiceover script** timed to the video, if you want to add narration.
 

@@ -14,7 +14,7 @@ This is not a fixed format to fill in. For each video, design the structure, the
 - the deliverables below.
 
 ## What every run delivers
-1. **Video**: landscape 1920x1080, 30 fps, black background. The content sets the length, usually 60-90 s. File: `<topic>_map_<lang>.mp4`.
+1. **Video**: landscape 1920x1080, 30 fps, black background. The content sets the length, often 1.5-2.5 min: clarity matters more than brevity. File: `<topic>_map_<lang>.mp4`.
 2. **Printable mind map** of the final zoomed-out view: light theme (white background, ink-friendly), **vector PDF** (A4 landscape) plus **PNG at 300 dpi**: `<topic>_map_print.pdf` / `.png`.
 3. **Voiceover script** in the reply, one paragraph per segment, timed to the video.
 4. **Series overview map**, only when the agreed plan has two or more videos: one printable mind map that puts every video's concepts together on the course map. Light theme, vector PDF plus PNG at 300 dpi: `<series>_overview_print.pdf` / `.png`. See section 6b.
@@ -88,13 +88,19 @@ If this session has no tool for subagents, build the videos one after another yo
 
 **House beats** (their content and layout are free; only the sequence is fixed):
 1. **Hook** (about 4 s): a question the concept answers, plus the title in gold and "a map in N stops".
-2. **Stops**, about 7-9 s each.
+2. **Stops**, as long as each one needs to land (often 12-20 s).
 3. **Mid zoom-out** (about 5 s, after roughly half the stops): the local structure, with the visited stops solid and the unvisited ones as dashed ghosts with a "?". The caption states what is known so far and asks the question that motivates the next stop.
 4. **Remaining stops.** Optionally dip into a **foundation**: a prerequisite (maths or an earlier idea) placed next to the stop that relies on it and joined to it by an arrow.
-5. **Final zoom-out 1** (about 4 s): the whole local structure, with a short animation that shows how it works as a whole (a flash running along the arrows, data moving through, the loop turning and so on).
+5. **Final zoom-out 1** (about 5 s): the whole local structure, with a short animation that shows how it works as a whole (a flash running along the arrows, data moving through, the loop turning and so on), and a one-line recap of the whole idea.
 6. **Final zoom-out 2** (about 7 s): the course map fades in around it, the gold path is drawn from the root to the concept, "You are here" points at the key stop, and, if it helps, what builds on the concept appears. Hold for 3 s at the end.
 
-Timing: about 2.5 spoken words per second, so the script sets the length.
+Timing: about 2 spoken words per second, plus a pause of about 1 s after each key idea or result so it can sink in. The script sets the length.
+
+**Clarity and retention.** Understanding each idea on its own is easy; what's hard is keeping that understanding for 2-3 minutes so that everything keeps making sense. Assume the viewer gets lost easily and never assume they understand more than what the video has shown.
+- **Call back to earlier stops.** When a stop uses something seen earlier, remind the viewer on screen and in the voiceover: briefly re-highlight the earlier tile, or bring in a small copy of its formula or value, with a caption such as "remember $\hat y$ from step 1". The same quantity always keeps the same colour and symbol, so it's recognisable at a glance.
+- **Nothing unexplained on screen.** Every symbol, term or number in a stop has been introduced before or is recalled right there. If a stop relies on something the viewer may not have fresh, refresh it in one line or with a foundation.
+- **Show how things are calculated.** When a value is computed, show the calculation step by step with concrete numbers (where the 0.49 comes from), not just the final formula.
+- **Link every stop to the previous one.** Each stop opens by saying how it follows from the last ("now that we know how wrong it is, who is to blame?"), so the thread is never lost.
 
 **Colour roles.** Colours mean roles, not decoration. Decide them once per course, write them in `_course_map.md`, and keep them in every video of that course: for example one colour for inputs or data, one for measuring or intermediate values, one for errors or costs, one for improvement or results, and one for alternatives. Gold is always the big-picture path and titles, and grey is sibling topics not covered in this video. The backpropagation example uses blue = data and forward, yellow = measuring, red = error and gradient, green = improvement, purple = alternatives.
 
@@ -120,7 +126,7 @@ Layout rules (world units; the frame is 16x9 at width 16):
 
 ## 5. Check before the final render
 - Render the video (`python3 -W ignore -m manim --disable_caching -o <topic>_map_<lang> concept_map.py ConceptMap`; it takes a minute or two).
-- Build a contact sheet with one frame every 4 s (`ffmpeg -vf fps=1/4,scale=480:270`, then tile them with PIL) and **look at it**. Check for overlaps, text cut off at the frame edges, captions colliding with tiles, and anything unreadable in the zoomed-out views. Also check that the layout shows the concept's real shape and doesn't look like the backpropagation example with new labels. Fix it and render again.
+- Build a contact sheet with one frame every 4 s (`ffmpeg -vf fps=1/4,scale=480:270`, then tile them with PIL) and **look at it**. Check for overlaps, text cut off at the frame edges, captions colliding with tiles, and anything unreadable in the zoomed-out views. Also check that the layout shows the concept's real shape and doesn't look like the backpropagation example with new labels. Then watch it as a newcomer would: at every stop, has everything on screen already been explained or recalled, is it clear where each number comes from, and is there time to take it in? Fix it and render again.
 
 ## 6. Printable map
 ```bash
