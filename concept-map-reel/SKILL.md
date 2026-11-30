@@ -82,9 +82,9 @@ If this session has no tool for subagents, build the videos one after another yo
 **Structure follows the content.** Before drawing anything, work out the shape of the concept: what its parts are and how they relate (a sequence, a loop, a hierarchy, a comparison, a cause and its effects, data being transformed step by step, a trade-off, a layered system, or whatever the concept really is). Lay out the stops to show that shape. When the materials draw or order the concept in a particular way, start from that, since it is the version the user is studying. There is no catalogue of layouts: design the one this concept needs, and say in the plan which one it is and why.
 
 **Stops.** Each stop explains one idea; use as many as the concept needs (typically 3-6). Each stop has:
-- **one visual metaphor or analogy** that maps the *mechanism*, not just the name, ideally from physical, everyday experience (gears passing on a rotation for the chain rule, a sieve letting only some things through for filtering, a queue at a counter for scheduling, a thermostat correcting itself for a feedback loop);
-- the key formula, code, table or diagram, when there is one;
-- a 1-2 line caption.
+- the concept as it really is: the definition, the key formula, code, table or diagram, and the calculation with concrete numbers;
+- a 1-2 line caption;
+- when the idea is abstract or confusing, an analogy aside after the technical part (see "Analogies" below).
 
 **House beats** (their content and layout are free; only the sequence is fixed):
 1. **Hook** (about 4 s): a question the concept answers, plus the title in gold and "a map in N stops".
@@ -97,10 +97,18 @@ If this session has no tool for subagents, build the videos one after another yo
 Timing: about 2 spoken words per second, plus a pause of about 1 s after each key idea or result so it can sink in. The script sets the length.
 
 **Clarity and retention.** Understanding each idea on its own is easy; what's hard is keeping that understanding for 2-3 minutes so that everything keeps making sense. Assume the viewer gets lost easily and never assume they understand more than what the video has shown.
-- **Call back to earlier stops.** When a stop uses something seen earlier, remind the viewer on screen and in the voiceover: briefly re-highlight the earlier tile, or bring in a small copy of its formula or value, with a caption such as "remember $\hat y$ from step 1". The same quantity always keeps the same colour and symbol, so it's recognisable at a glance.
+- **Call back to earlier stops.** When a stop uses something seen earlier, remind the viewer on screen and in the voiceover: briefly re-highlight the earlier tile, or bring in a small copy of its formula or value, with a caption such as "remember $\hat y$ from step 1". If the earlier idea has an analogy anchor, pointing at it is often the quickest reminder ("remember the gears?"). The same quantity always keeps the same colour and symbol, so it's recognisable at a glance.
 - **Nothing unexplained on screen.** Every symbol, term or number in a stop has been introduced before or is recalled right there. If a stop relies on something the viewer may not have fresh, refresh it in one line or with a foundation.
 - **Show how things are calculated.** When a value is computed, show the calculation step by step with concrete numbers (where the 0.49 comes from), not just the final formula.
 - **Link every stop to the previous one.** Each stop opens by saying how it follows from the last ("now that we know how wrong it is, who is to blame?"), so the thread is never lost.
+
+**Analogies: an aside that leaves an anchor.** An analogy gives the viewer something familiar to hold on to ("I've seen this before"), but it never replaces the real explanation.
+- **Technical first.** Explain the concept as it really is (definition, formula, calculation), and only then the analogy.
+- **Shown as an aside.** The analogy appears in the house aside style, the same in every video: a dashed, neutral-coloured frame with a "≈ like …" label (`aside()`), in the caption panel beside its tile, never covering the technical content. Draw the analogy as a visual, not just words.
+- **Bridge back.** End the aside with one line that maps the parts of the analogy onto the technical ones ("each gear ratio = one derivative"). If the analogy could mislead, add one line on where it stops working.
+- **It shrinks into an anchor.** When the aside ends, it shrinks into a small pictogram (with at most two words) that flies to a corner of its tile and stays there (`shrink_to_anchor()`, placed with `anchor_pos()`). The anchor stays visible in every zoom-out, in the printable map and in the series overview map, so the final map doubles as a set of memory cues; make it big enough to read when zoomed out.
+- **Familiar to this user.** Take analogies from everyday experience by default, and from the user's own world when you know it (their interests, their field, their daily life).
+- **Only where it helps.** Use them for abstract or confusing ideas, typically 1-3 per video, about 5-8 s each.
 
 **Colour roles.** Colours mean roles, not decoration. Decide them once per course, write them in `_course_map.md`, and keep them in every video of that course: for example one colour for inputs or data, one for measuring or intermediate values, one for errors or costs, one for improvement or results, and one for alternatives. Gold is always the big-picture path and titles, and grey is sibling topics not covered in this video. The backpropagation example uses blue = data and forward, yellow = measuring, red = error and gradient, green = improvement, purple = alternatives.
 
@@ -113,8 +121,8 @@ which pdftoppm   # poppler, for the 300 dpi PNG
 
 ## 4. Build
 The template at the end of this file has two parts:
-- **ENGINE**: config, palettes, helpers (`T`, `tile`, `ghost`, `box`, `arrow`, `view_of`), the camera methods (`cam`, `fit`, `stop`, `cap`) and `export_pdf`. Copy it unchanged into `concept_map.py`.
-- **EXAMPLE (backpropagation)**: positions, views, `build_net`, `gear` and the whole `construct()`. It shows the level of polish, the pacing and how the engine is used. It is a **style and quality reference only**. Do not copy its structure (a loop of four stops on a 2x2 grid), its number of stops, its metaphors, its course map or its right column. Write your own `construct()` for the plan's structure.
+- **ENGINE**: config, palettes, helpers (`T`, `tile`, `ghost`, `box`, `arrow`, `aside`, `anchor_pos`, `view_of`), the camera methods (`cam`, `fit`, `stop`, `cap`, `cap_pos`, `shrink_to_anchor`) and `export_pdf`. Copy it unchanged into `concept_map.py`.
+- **EXAMPLE (backpropagation)**: positions, views, `build_net`, `gear` and the whole `construct()`. It shows the level of polish, the pacing, how the engine is used, and one analogy aside (the gears, after the technical chain rule) shrinking into an anchor on its tile. It is a **style and quality reference only**. Do not copy its structure (a loop of four stops on a 2x2 grid), its number of stops, its metaphors, its course map or its right column. Write your own `construct()` for the plan's structure.
 
 Layout rules (world units; the frame is 16x9 at width 16):
 - A stop is a `tile` (default 11.6 x 11, header near the top). Arrange the tiles in whatever shape the structure needs (row, column, grid, tree, ring, two sides of a comparison), leaving about 6 units between neighbouring tiles for the arrows. Foundations sit next to the stop they support, joined to it by an arrow.
@@ -126,7 +134,7 @@ Layout rules (world units; the frame is 16x9 at width 16):
 
 ## 5. Check before the final render
 - Render the video (`python3 -W ignore -m manim --disable_caching -o <topic>_map_<lang> concept_map.py ConceptMap`; it takes a minute or two).
-- Build a contact sheet with one frame every 4 s (`ffmpeg -vf fps=1/4,scale=480:270`, then tile them with PIL) and **look at it**. Check for overlaps, text cut off at the frame edges, captions colliding with tiles, and anything unreadable in the zoomed-out views. Also check that the layout shows the concept's real shape and doesn't look like the backpropagation example with new labels. Then watch it as a newcomer would: at every stop, has everything on screen already been explained or recalled, is it clear where each number comes from, and is there time to take it in? Fix it and render again.
+- Build a contact sheet with one frame every 4 s (`ffmpeg -vf fps=1/4,scale=480:270`, then tile them with PIL) and **look at it**. Check for overlaps, text cut off at the frame edges, captions colliding with tiles, and anything unreadable in the zoomed-out views. Also check that the layout shows the concept's real shape and doesn't look like the backpropagation example with new labels. Then watch it as a newcomer would: at every stop, has everything on screen already been explained or recalled, is it clear where each number comes from, and is there time to take it in? Every tile that appears, including those that only show up in a zoom-out, must have been explained. Check too that each analogy comes after the technical explanation, in the aside style, and that its anchor is readable in the zoomed-out views. Fix it and render again.
 
 ## 6. Printable map
 ```bash
@@ -139,7 +147,7 @@ At the end of `construct()`, call `self.export_pdf(POSTER, view=view_of(*map_mob
 The coordinator builds it after every video is done, so it shows what the videos actually contain.
 - Start from `reels/_shared/course_map.md` and each video's final `concept_map.py`. Reuse their tile titles, colours and key formulas instead of rewriting them.
 - Write one static scene, `SeriesMap`, to `reels/_shared/series_map.py`, with the template's ENGINE part. It only needs to add the mobjects and call `export_pdf`; there is no animation.
-- Layout: the course map around the outside, as in the videos' final zoom-out. In the centre, one cluster per video: its title in gold with its number in viewing order, and its stops as small boxes with their key formula, arranged in each video's own structure.
+- Layout: the course map around the outside, as in the videos' final zoom-out. In the centre, one cluster per video: its title in gold with its number in viewing order, and its stops as small boxes with their key formula and any analogy anchors, arranged in each video's own structure.
 - Draw the links between videos: an arrow from a video to the one that relies on it, and an idea that appears in two videos drawn once and joined to both clusters. The gold path runs from the course's root through each video's place on the map.
 - Add a short legend: the course's colour roles and "1, 2, 3 = suggested viewing order".
 - Page size: A4 landscape when it fits; A3 landscape (`export_pdf(path, w_pt=1191, h_pt=842, view=view_of(..., aspect=1191 / 842))`) when there are more than about 4 videos.
@@ -231,6 +239,21 @@ def arrow(p, q, color, w=6, tip=0.4):
     return Arrow(p, q, buff=0, color=color, stroke_width=w, max_tip_length_to_length_ratio=tip)
 
 
+def aside(c, label, w=9.6, h=10.0):
+    """analogy aside: dashed neutral frame with a "~ like ..." label. Goes in the caption panel beside its tile,
+    never over the technical content; show it after the technical explanation, then shrink_to_anchor()."""
+    bg = RoundedRectangle(corner_radius=0.6, width=w, height=h, stroke_width=0).set_fill(GREY_T, 0.07).move_to(c)
+    fr = DashedVMobject(RoundedRectangle(corner_radius=0.6, width=w, height=h, color=GREY_T, stroke_width=3),
+                        num_dashes=60).move_to(c)
+    t = T(r"$\approx$ " + label, 1.25, GREY_T).move_to(c + UP * (h / 2 - 0.9))
+    return VGroup(bg, fr, t)
+
+
+def anchor_pos(tile_rect, dx=-1.5, dy=-2.1):
+    """where an analogy's anchor icon sits on its tile: top-right corner, below the header"""
+    return tile_rect.get_corner(UR) + np.array([dx, dy, 0])
+
+
 def view_of(*mobs, aspect=16 / 9, margin=1.12):
     """camera view (center, width) that frames mobs at the given aspect; use for zoom-outs and POSTERV"""
     g = VGroup(*mobs)
@@ -309,6 +332,17 @@ class ConceptMap(MovingCameraScene):
 
     def cap(self, s, c, color=None, side=None):
         return T(s, CAP, color).move_to(c + RIGHT * 12.4 * (side or self.side(c)))
+
+    def cap_pos(self, c, side=None):
+        """centre of the caption panel next to a stop (also where an analogy aside goes)"""
+        return c + RIGHT * 12.4 * (side or self.side(c))
+
+    def shrink_to_anchor(self, mobs, icon, rt=0.9):
+        """the analogy aside shrinks into a small icon (already placed with anchor_pos) that stays on the tile"""
+        g = VGroup(*mobs)
+        self.play(g.animate.scale(icon.width / g.width).move_to(icon.get_center()).set_opacity(0),
+                  FadeIn(icon, scale=0.4), run_time=rt)
+        self.remove(g)
 
     def fit(self, *mobs, margin=1.12, rt=1.5):
         """move the camera so that everything in mobs is on screen (16:9), instead of hard-coded views"""
@@ -480,36 +514,52 @@ class ConceptMap(MovingCameraScene):
         self.play(FadeOut(capB3), run_time=0.2)
         self.cam(self.stop(K), ZW, 1.3)
         self.play(Create(rK), Write(hK), GrowArrow(aKB), run_time=0.8)
+        # technical first: the chain rule with concrete numbers
+        chain = MathTex(r"\frac{\partial L}{\partial w}", r"=", r"\frac{\partial L}{\partial h}", r"\cdot",
+                        r"\frac{\partial h}{\partial w}").scale(1.3).move_to(K + UP * 1.3)
+        chain[0].set_color(BL); chain[2].set_color(RD); chain[4].set_color(YL)
+        capK = self.cap(r"How much does\\$w$ move $L$?", K)
+        self.play(Write(chain), FadeIn(capK, shift=UP * 0.2), run_time=1.2)
+        links = VGroup(MathTex(r"\frac{\partial h}{\partial w} = 2", color=YL),
+                       MathTex(r"\frac{\partial L}{\partial h} = 2", color=RD)).scale(1.0).arrange(RIGHT, buff=1.3)
+        links.move_to(K + DOWN * 1.0)
+        self.play(FadeIn(links[0], shift=UP * 0.2), run_time=0.6)
+        self.play(FadeIn(links[1], shift=UP * 0.2), run_time=0.6)
+        tot = MathTex(r"\frac{\partial L}{\partial w} = 2 \times 2 = 4", color=GR).scale(1.05).move_to(K + DOWN * 3.2)
+        capK2 = self.cap(r"Multiply every\\link of the chain", K)
+        self.play(Write(tot), FadeTransform(capK, capK2), run_time=1.0)
+        self.wait(1.0)
+
+        # analogy aside (after the technical part): gears, then it shrinks into an anchor on the tile
+        ac = self.cap_pos(K)
+        asd = aside(ac, r"like gears")
+        self.play(FadeOut(capK2), FadeIn(asd), run_time=0.5)
         theta = ValueTracker(0)
-        s = 0.85
-        gc = K + UP * 0.9
+        s = 0.8
+        gc = ac + UP * 0.9
         cA, cB_, cC = gc + LEFT * 1.2 * s, gc + RIGHT * 1.2 * s, gc + RIGHT * 2.4 * s
         gA_ = always_redraw(lambda: gear(cA, 1.6 * s, 24, theta.get_value(), BL))
         gB_ = always_redraw(lambda: gear(cB_, 0.8 * s, 12, np.radians(15) - 2 * theta.get_value(), YL))
         gC_ = always_redraw(lambda: gear(cC, 0.4 * s, 6, 4 * theta.get_value(), RD))
-        glabs = VGroup(MathTex("w", color=BL).scale(1.1).move_to(cA + DOWN * 1.85),
-                       MathTex("h", color=YL).scale(1.1).move_to(cB_ + DOWN * 1.2),
-                       MathTex("L", color=RD).scale(1.1).move_to(cC + DOWN * 0.9))
-        capK = self.cap(r"Think of gears", K)
-        self.play(FadeIn(gA_, gB_, gC_), FadeIn(glabs), FadeIn(capK, shift=UP * 0.2), run_time=0.7)
-        self.play(theta.animate.set_value(0.8), run_time=1.0, rate_func=smooth)
-        x2a = MathTex(r"\times 2", color=YL).scale(0.95).move_to(cB_ + UP * 1.2)
-        self.play(FadeIn(x2a, scale=1.5), theta.animate.set_value(1.5), run_time=1.1, rate_func=linear)
-        x2b = MathTex(r"\times 2", color=RD).scale(0.95).move_to(cC + UP * 0.85)
-        self.play(FadeIn(x2b, scale=1.5), theta.animate.set_value(2.2), run_time=1.1, rate_func=linear)
-        tot = MathTex(r"2 \times 2 = 4", color=GR).scale(1.15).move_to(K + DOWN * 1.95)
-        chain = MathTex(r"\frac{\partial L}{\partial w}", r"=", r"\frac{\partial L}{\partial h}", r"\cdot",
-                        r"\frac{\partial h}{\partial w}").scale(1.05).move_to(K + DOWN * 3.55)
-        chain[0].set_color(BL); chain[2].set_color(RD); chain[4].set_color(YL)
-        capK2 = self.cap(r"Multiply every\\link of the chain", K)
-        self.play(Write(tot), FadeTransform(capK, capK2), theta.animate.set_value(2.9), run_time=1.1, rate_func=linear)
-        self.play(Write(chain), theta.animate.set_value(3.8), run_time=1.3, rate_func=linear)
-        self.play(theta.animate.set_value(4.4), run_time=0.8, rate_func=linear)
+        glabs = VGroup(MathTex("w", color=BL).scale(1.0).move_to(cA + DOWN * 1.75),
+                       MathTex("h", color=YL).scale(1.0).move_to(cB_ + DOWN * 1.15),
+                       MathTex("L", color=RD).scale(1.0).move_to(cC + DOWN * 0.85))
+        self.play(FadeIn(gA_, gB_, gC_), FadeIn(glabs), run_time=0.6)
+        x2a = MathTex(r"\times 2", color=YL).scale(0.9).move_to(cB_ + UP * 1.15)
+        self.play(FadeIn(x2a, scale=1.5), theta.animate.set_value(1.0), run_time=1.1, rate_func=linear)
+        x2b = MathTex(r"\times 2", color=RD).scale(0.9).move_to(cC + UP * 0.8)
+        self.play(FadeIn(x2b, scale=1.5), theta.animate.set_value(2.0), run_time=1.1, rate_func=linear)
+        bridge = T(r"each gear ratio $=$ one derivative\\ratios multiply: $2 \times 2 = 4$", 1.0).move_to(ac + DOWN * 3.3)
+        self.play(FadeIn(bridge, shift=UP * 0.2), theta.animate.set_value(3.0), run_time=1.2, rate_func=linear)
+        self.play(theta.animate.set_value(3.8), run_time=1.0, rate_func=linear)
         for g in (gA_, gB_, gC_):
             g.clear_updaters()
+        icon = VGroup(gear(np.array([-1.2, 0, 0]), 1.6, 24, 0.3, BL), gear(np.array([1.2, 0, 0]), 0.8, 12, 0.2, YL),
+                      gear(np.array([2.4, 0, 0]), 0.4, 6, 0.5, RD)).scale_to_fit_width(2.2).move_to(anchor_pos(rK))
+        self.shrink_to_anchor([asd, gA_, gB_, gC_, glabs, x2a, x2b, bridge], icon)
+        self.wait(0.5)
 
         # ---------------- STOP 4: UPDATE
-        self.play(FadeOut(capK2), run_time=0.2)
         self.cam(self.stop(A), ZW, 1.5)
         rA, hA = tile(A, GR, r"4.\ Update")
         self.play(FadeOut(gA), aBA.animate.set_color(FG), Create(rA), Write(hA), run_time=0.8)
@@ -538,17 +588,44 @@ class ConceptMap(MovingCameraScene):
         self.play(FadeTransform(capA, capA2), FadeOut(tan), run_time=0.5)
         self.wait(0.6)
 
+        # ---------------- FOUNDATION: GRADIENT DESCENT (why the loss goes down)
+        capA3 = self.cap(r"But \textit{why} does\\the loss go down? $\downarrow$", A, GR)
+        self.play(FadeTransform(capA2, capA3), run_time=0.5)
+        self.wait(0.6)
         rG, hG = tile(GD, GR, r"Optimization: gradient descent", h=10.0, hs=1.2, hy=4.0)
+        aGA = arrow(GD + UP * 5.0, A + DOWN * 5.5, GR, tip=0.45)
+        self.play(FadeOut(capA3), run_time=0.2)
+        self.cam(self.stop(GD), ZW, 1.3)
+        self.play(Create(rG), Write(hG), GrowArrow(aGA), run_time=0.8)
+        rule = MathTex(r"w", r"\leftarrow", r"w", r"-", r"\eta", r"\cdot", r"\text{slope}").move_to(GD + UP * 2.4)
+        rule[4].set_color(YL); rule[6].set_color(RD)
+        capG = self.cap(r"Remember the update\\rule from step 4?", GD)
+        self.play(Write(rule), FadeIn(capG, shift=UP * 0.2), run_time=0.9)
+        self.wait(0.5)
         axg = Axes(x_range=[-2, 2, 1], y_range=[0, 4, 1], x_length=6, y_length=4, tips=False,
-                   axis_config={"color": EDGE, "stroke_width": 2}).move_to(GD + DOWN * 0.7)
-        gdNode = VGroup(rG, hG, axg, axg.plot(f, color=FG, stroke_width=4),
-                        VGroup(*[Dot(axg.c2p(x, f(x)), color=GR, radius=0.12) for x in xs]),
-                        arrow(GD + UP * 5.0, A + DOWN * 5.5, GR, tip=0.45))
+                   axis_config={"color": EDGE, "stroke_width": 2}).move_to(GD + DOWN * 1.1)
+        crv = axg.plot(f, color=FG, stroke_width=4)
+        self.play(Create(axg), Create(crv), run_time=0.7)
+        d0 = Dot(axg.c2p(xs[0], f(xs[0])), color=GR, radius=0.12)
+        tg = axg.plot(lambda x: f(xs[0]) + 2 * xs[0] * (x - xs[0]), x_range=[-2, xs[0] + 0.6], color=RD, stroke_width=3)
+        capG2 = self.cap(r"Each step goes\\against the slope", GD)
+        self.play(FadeIn(d0, scale=2), Create(tg), FadeTransform(capG, capG2), run_time=0.8)
+        self.wait(0.6)
+        dots, steps = [d0], VGroup()
+        for i in range(1, len(xs)):
+            p, q = axg.c2p(xs[i - 1], f(xs[i - 1])), axg.c2p(xs[i], f(xs[i]))
+            st = Arrow(p, q, buff=0.06, color=GR, stroke_width=4, max_tip_length_to_length_ratio=0.35)
+            d = Dot(q, color=GR, radius=0.12)
+            steps.add(st); dots.append(d)
+            self.play(GrowArrow(st), FadeIn(d), *([FadeOut(tg)] if i == 1 else []), run_time=0.5)
+        capG3 = self.cap(r"flatter slope $=$\\smaller step", GD)
+        self.play(FadeTransform(capG2, capG3), run_time=0.5)
+        self.wait(1.2)
+        self.play(FadeOut(capG3), run_time=0.3)
 
         # ---------------- FINAL ZOOM-OUT 1: the full loop
-        self.play(FadeOut(capA2), run_time=0.2)
         self.play(fr.animate.move_to(LOOPV["center"]).set(width=LOOPV["width"]), aAF.animate.set_color(FG),
-                  FadeIn(gdNode), run_time=1.8, rate_func=smooth)
+                  run_time=1.8, rate_func=smooth)
         fc = VGroup(T(r"\dots and repeat.", 3.0), T(r"Thousands of times.", 3.0, GOLD_T)).arrange(DOWN, buff=0.7).move_to(RIGHT * 28)
         self.play(FadeIn(fc, shift=UP * 0.3), run_time=0.5)
         for _ in range(2):
